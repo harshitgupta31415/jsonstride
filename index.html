@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180709"><title>Jsonstride · JSON tools · Bloodstride Labs</title>
+<meta name="description" content="Select nested values with JSON Pointer and compact JSON without rounding large identifiers."><base href="./">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./lab.css">
+<script defer src="./github-stars.js"></script><script defer src="./volume.js"></script>
+<script type="module" src="./demo.mjs"></script>
+<link rel="stylesheet" href="./family.css"><script defer src="./family.js"></script>
+</head><body class="library">
+<div class="family" role="navigation" aria-label="Bloodstride projects">
+<a href="https://bloodstride-labs.vercel.app/"><svg aria-hidden="true" viewBox="0 0 20 26"><path fill="#ff4d37" d="M10 0C8 6 1 11 1 17a9 9 0 0018 0C19 11 12 6 10 0Z"/><path fill="#8a0c1c" d="M10 9v15c9-2 8-8 0-15Z"/></svg>Bloodstride Labs</a>
+<a href="https://bloodstride-labs.vercel.app/#measurements">Compare</a><a href="https://bloodstride-labs.vercel.app/contribute">Contribute</a>
+<select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://maskstride.vercel.app/" >Maskstride</option><option value="https://framegate.vercel.app/" >Framegate</option><option value="https://windowjoin.vercel.app/" >Windowjoin</option><option value="https://pulse-asgi.vercel.app/" >Pulse ASGI</option><option value="https://bloodstride-labs.vercel.app/runmask" >Runmask</option><option value="https://bloodstride-labs.vercel.app/peakstride" >Peakstride</option><option value="https://bloodstride-labs.vercel.app/bloodframe">Bloodframe</option><option value="https://bloodstride-labs.vercel.app/sheetstride">Sheetstride</option><option value="https://bloodstride-labs.vercel.app/docstride">Docstride</option><option value="https://bloodstride-labs.vercel.app/pagestride">Pagestride</option><option value="https://bloodstride-labs.vercel.app/mathstride">Mathstride</option><option value="https://bloodstride-labs.vercel.app/csvstride">Csvstride</option><option value="https://bloodstride-labs.vercel.app/jsonstride" selected>Jsonstride</option><option value="https://bloodstride-labs.vercel.app/textstride">Textstride</option><option value="https://bloodstride-labs.vercel.app/forgestride">Forgestride</option></select></div>
+<header><a href="#demo">Try it</a><a href="#guide">Guide</a><a href="#install">Setup</a><a class="github-star" data-star-repo="Bloodstride-Labs/jsonstride" href="https://github.com/Bloodstride-Labs/jsonstride" aria-label="Star jsonstride on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg>Star<small class="star-extra">on GitHub</small><span class="star-count" hidden></span></a></header>
+<main>
+<div class="hero3"><div><div class="eyeline">JSON tools · Blood + WebAssembly</div>
+<h1>Jsonstride</h1><p>Select nested values with JSON Pointer and compact JSON without rounding large identifiers.</p>
+<a class="primary" href="#demo">Try the example ↓</a><a href="https://github.com/Bloodstride-Labs/jsonstride#readme">Read the API ↗</a></div>
+<figure><canvas id="volume" tabindex="0" width="675" height="600" role="img" aria-label="Abstract animated red light waves"></canvas><button id="rotate" type="button">Pause motion</button></figure></div>
+<div class="features"><article><span class="eyeline">01</span><h3>Walk nested arrays</h3></article><article><span class="eyeline">02</span><h3>Preserve numeric text</h3></article><article><span class="eyeline">03</span><h3>Compact whitespace</h3></article></div>
+<h2 id="demo">Select JSON</h2>
+<section class="quick"><p>Leave the pointer empty for the whole document. Use /orders/0 for the first order.</p><label for="input">Input</label>
+<textarea id="input" rows="5" spellcheck="false" maxlength="65536">{&quot;orders&quot;:[{&quot;name&quot;:&quot;Tea&quot;,&quot;id&quot;:9007199254740993}]}</textarea>
+<label for="extra">JSON Pointer</label>
+<input id="extra" value="/orders/0/id" maxlength="1024">
+<div class="actions"><button id="run" disabled>Select JSON</button><button id="reset">Reset example</button></div>
+<p id="status" role="status">Loading module…</p><div id="preview" class="scroll"></div></section>
+<section class="quick" id="guide"><h2>How it works</h2><p>select(text, pointer, compact) returns JSON text. Numbers and escapes retain their spelling. Use ~1 for a slash and ~0 for a tilde in a key. Array indexes start at zero and may not have leading zeros. The first duplicate object key wins. The full document must be valid. Input is limited to 4 MiB, with at most 128 pointer segments and 16 KiB of pointer text. URI fragments are unsupported.</p>
+<a href="https://github.com/Bloodstride-Labs/jsonstride#readme">See the complete API ↗</a></section>
+<section class="quick" id="install"><h2>Run locally</h2><pre><code>git clone https://github.com/Bloodstride-Labs/jsonstride.git
+cd jsonstride
+node tests/check.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory web</code></pre>
+<p>From the browser console on this page</p>
+<pre><code>const {createJsonstride} = await import('./jsonstride.mjs')
+const lib = await createJsonstride()
+const doc = &#x27;{&quot;orders&quot;:[{&quot;id&quot;:9007199254740993}]}&#x27;
+console.log(lib.select(doc, &#x27;/orders/0/id&#x27;)) // &#x27;9007199254740993&#x27;
+console.log(lib.compact(&#x27;[ 1, &quot;a b&quot; ]&#x27;)) // &#x27;[1,&quot;a b&quot;]&#x27;</code></pre></section>
+<footer><a href="https://github.com/Bloodstride-Labs/jsonstride/discussions">Discussions ↗</a><a href="https://bloodstride-labs.vercel.app/contribute?project=jsonstride">Start contributing →</a></footer>
+</main></body></html>
