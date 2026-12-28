@@ -83,6 +83,41 @@ export async function createJsonstride(source = new URL('./jsonstride.wasm', imp
       }finally{e.blood_free(p,capacity)}
     }
   }
-  return {select,compile,compact:text=>select(text,'',true),
+
+  function replace(text,edits){
+    if(!Array.isArray(edits)||!edits.length||edits.length>32)
+      throw RangeError('Expected 1 to 32 replacements')
+    const input=bytes(text)
+    const positions=compile(edits.map(e=>e.path))(text)
+    let size=input.length,total=0
+    const parts=positions.map(({start,end,raw,status},i)=>{
+      if(status!==0)throw RangeError('Missing target at edit '+(i+1))
+      const {expected,value}=edits[i]
+      if(expected!==undefined&&raw!==expected)throw RangeError('Stale token at edit '+(i+1))
+      if(typeof value!=='string'||value.length>4194304)throw TypeError('Supply a raw JSON token')
+      const replacement=bytes(select(value))
+      total+=replacement.length
+      if(total>4194304)throw RangeError('Replacement budget exceeded')
+      size+=replacement.length-(end-start)
+      return {start,end,replacement}
+    }).sort((a,b)=>a.start-b.start)
+    if(size>4194304)throw RangeError('Result exceeds 4 MiB')
+    for(let i=1;i<parts.length;i++)if(parts[i].start<parts[i-1].end)
+      throw RangeError('Edits overlap')
+    const output=new Uint8Array(size)
+    let cursor=0,dest=0
+    for(const {start,end,replacement} of parts){
+      output.set(input.subarray(cursor,start),dest)
+      dest+=start-cursor
+      output.set(replacement,dest)
+      dest+=replacement.length
+      cursor=end
+    }
+    output.set(input.subarray(cursor),dest)
+    const result=decoder.decode(output)
+    select(result)
+    return result
+  }
+  return {select,compile,replace,compact:text=>select(text,'',true),
     valid(text){try{select(text);return true}catch{return false}}}
 }
