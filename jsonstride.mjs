@@ -29,7 +29,7 @@ export async function createJsonstride(source = new URL('./jsonstride.wasm', imp
         cursor+=p.length+1
       }
       const n=evaluate(args,cursor,capacity)
-      if(n<0) throw RangeError('Invalid input or limit exceeded (code '+n+')')
+      if(n<0) throw Object.assign(new RangeError('Invalid input or limit exceeded (code '+n+')'),{code:n})
       if(capacity===0) return n
       if(n>capacity) throw RangeError('Invalid output size')
       return decoder.decode(new Uint8Array(e.memory.buffer,cursor,n))
