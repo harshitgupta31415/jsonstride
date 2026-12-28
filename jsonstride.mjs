@@ -40,6 +40,49 @@ export async function createJsonstride(source = new URL('./jsonstride.wasm', imp
     if(!doc.length || typeof compact!=='boolean')throw TypeError('Expected a JSON document and boolean flag')
     return invoke([doc,pointer],doc.length,(args,p,n)=>e.js_select(...args,Number(compact),p,n))
   }
-  return {select,compact:text=>select(text,'',true),
+
+  function compile(paths){
+    if(!Array.isArray(paths)||!paths.length||paths.length>32)throw RangeError('Expected 1 to 32 pointers')
+    const nodes=new Map(),plan=[],edges=[]
+    let size=0
+    const indexes=Array.from(paths,path=>{
+      if(typeof path!=='string'||(path!==''&&!path.startsWith('/'))||/~(?![01])/.test(path)||
+        bytes(path).length>16384||path.split('/').length>129)throw TypeError('Invalid JSON pointer')
+      let parent=-1,prefix=''
+      for(const edge of path===''?['']:path.split('/').slice(1).map(key=>'/'+key)){
+        prefix+=edge
+        if(!nodes.has(prefix)){
+          size+=bytes(edge).length
+          nodes.set(prefix,nodes.size)
+          edges.push(edge);plan.push(parent,size)
+        }
+        parent=nodes.get(prefix)
+      }
+      return parent
+    })
+    const packed=bytes(edges.join('')),n=nodes.size
+    return function project(text){
+      const doc=bytes(text)
+      if(!doc.length||doc.length>4194304)throw RangeError('Invalid document size')
+      const offset=Math.ceil((doc.length+size)/4)*4,capacity=offset+16*n
+      const p=e.blood_alloc(capacity,16)
+      if(!p)throw RangeError('Cannot allocate projection')
+      try{
+        const buffer=e.memory.buffer
+        new Uint8Array(buffer,p,doc.length).set(doc)
+        new Uint8Array(buffer,p+doc.length,size).set(packed)
+        new Int32Array(buffer,p+offset,2*n).set(plan)
+        const dest=p+offset+8*n
+        if(e.js_project(p,doc.length,p+doc.length,size,p+offset,2*n,dest,2*n)!==n)
+          throw SyntaxError('Invalid JSON document or parser limit')
+        const spans=new Int32Array(e.memory.buffer,dest,2*n)
+        return indexes.map(i=>{
+          const start=spans[i*2],end=spans[i*2+1]
+          return start<0?{status:start,raw:null}:{status:0,start,end,raw:decoder.decode(doc.subarray(start,end))}
+        })
+      }finally{e.blood_free(p,capacity)}
+    }
+  }
+  return {select,compile,compact:text=>select(text,'',true),
     valid(text){try{select(text);return true}catch{return false}}}
 }
