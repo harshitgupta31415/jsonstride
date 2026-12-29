@@ -7,13 +7,14 @@
 <script defer src="./github-stars.js"></script><script defer src="./volume.js"></script>
 <script type="module" src="./demo.mjs"></script>
 <link rel="stylesheet" href="./family.css"><script defer src="./family.js"></script>
+<link rel="stylesheet" href="./replay.css">
 </head><body class="library">
 <div class="family" role="navigation" aria-label="Bloodstride projects">
 <a href="https://bloodstride-labs.vercel.app/"><svg aria-hidden="true" viewBox="0 0 20 26"><path fill="#ff4d37" d="M10 0C8 6 1 11 1 17a9 9 0 0018 0C19 11 12 6 10 0Z"/><path fill="#8a0c1c" d="M10 9v15c9-2 8-8 0-15Z"/></svg>Bloodstride Labs</a>
 <a href="https://bloodstride-labs.vercel.app/docs/jsonstride/">Docs</a><a href="https://bloodstride-labs.vercel.app/contribute?project=jsonstride">Contribute</a>
 <select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://forgestride.vercel.app/">Forgestride</option><option value="https://pulse-asgi.vercel.app/">Pulse ASGI</option><option value="https://bloodframe.vercel.app/">Bloodframe</option><option value="https://windowjoin.vercel.app/">Windowjoin</option><option value="https://mathstride.vercel.app/">Mathstride</option><option value="https://csvstride.vercel.app/">Csvstride</option><option value="https://jsonstride.vercel.app/" selected>Jsonstride</option><option value="https://textstride.vercel.app/">Textstride</option><option value="https://sheetstride-eta.vercel.app/">Sheetstride</option><option value="https://docstride.vercel.app/">Docstride</option><option value="https://pagestride.vercel.app/">Pagestride</option><option value="https://maskstride.vercel.app/">Maskstride</option><option value="https://runmask.vercel.app/">Runmask</option><option value="https://framegate.vercel.app/">Framegate</option><option value="https://peakstride-two.vercel.app/">Peakstride</option></select></div>
 <div class="workbench-link"><a href="./workbench/"><span>Extract fields from JSON logs</span> <b>Open workbench →</b></a></div>
-<header><a href="#demo">Try it</a><a href="#guide">Guide</a><a href="#install">Setup</a><a class="github-star" data-star-repo="Bloodstride-Labs/jsonstride" href="https://github.com/Bloodstride-Labs/jsonstride" aria-label="Star jsonstride on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg>Star<small class="star-extra">on GitHub</small><span class="star-count" hidden></span></a></header>
+<header><a href="#demo">Try it</a><a href="#benchmarks">Benchmarks</a><a href="#guide">Guide</a><a href="#install">Setup</a><a class="github-star" data-star-repo="Bloodstride-Labs/jsonstride" href="https://github.com/Bloodstride-Labs/jsonstride" aria-label="Star jsonstride on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg>Star<small class="star-extra">on GitHub</small><span class="star-count" hidden></span></a></header>
 <main>
 <div class="hero3"><div><div class="eyeline">JSON tools · Blood + WebAssembly</div>
 <h1>Jsonstride</h1><p>Select nested values with JSON Pointer and compact JSON without rounding large identifiers.</p>
@@ -27,6 +28,29 @@
 <input id="extra" value="/orders/0/id" maxlength="1024">
 <div class="actions"><button id="run" disabled>Select JSON</button><button id="reset">Reset example</button></div>
 <p id="status" role="status">Loading module…</p><div id="preview" class="scroll"></div></section>
+<div class="bs-replay" id="benchmarks" role="region" aria-labelledby="benchmarks-title">
+<div class="bs-kicker">Recorded input · 90 rounds</div>
+<h3 id="benchmarks-title">JSON field projection</h3>
+<p>234 USGS records · 6 candidate paths · 3 output fields</p>
+<strong class="bs-ratio">1.21×</strong>
+<p>Throughput vs JSON.parse + stringify on this workload. Jsonstride finished first against this reference in 72 of 90 rounds.</p>
+<div class="bs-bars"><div class="bs-row"><span>Jsonstride</span><b>2.980 ms</b></div>
+<div class="bs-rail bs-new" aria-hidden="true"><i style="--share:11.624%"></i></div>
+<div class="bs-row"><span>JSON.parse + stringify</span><b>3.615 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:14.102%"></i></div>
+<div class="bs-row"><span>Previous Jsonstride</span><b>25.634 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:100.000%"></i></div>
+</div>
+<p class="bs-meta">Median time per full pass · Shorter is faster · 8.60× the previous build’s throughput</p>
+<p>Jsonstride reads NDJSON bytes and preserves numeric tokens. The JavaScript reference starts from decoded text, parses each record, selects the fields and serializes the result. Both returned the same values on this feed.</p>
+<details><summary>Compare all three runs</summary>
+<p class="bs-meta">Median milliseconds per pass. Reference means JSON.parse + stringify.</p>
+<div class="bs-round"><span>Run</span><span>Current</span><span>Ref.</span><span>Previous</span></div>
+<div class="bs-round"><span>Run 1</span><span>1.769</span><span>2.202</span><span>14.125</span></div><div class="bs-round"><span>Run 2</span><span>3.173</span><span>3.867</span><span>26.506</span></div><div class="bs-round"><span>Run 3</span><span>3.305</span><span>3.664</span><span>26.868</span></div>
+<p class="bs-meta">Windows x64 · Intel Core i5-13420H · Node.js 26.2.0. Each run rotated execution order for 30 rounds after 10 warmups. Results vary by input and machine.</p>
+</details>
+<a href="https://github.com/Bloodstride-Labs/.github/tree/main/benchmarks/field/optimized">Method, source revisions and raw samples ↗</a>
+</div>
 <section class="quick" id="guide"><h2>How it works</h2><p>select(text, pointer, compact) returns JSON text. Numbers and escapes retain their spelling. Use ~1 for a slash and ~0 for a tilde in a key. Array indexes start at zero and may not have leading zeros. The first duplicate object key wins. The full document must be valid. Input is limited to 4 MiB, with at most 128 pointer segments and 16 KiB of pointer text. URI fragments are unsupported.</p>
 <a href="https://github.com/Bloodstride-Labs/jsonstride#readme">See the complete API ↗</a></section>
 <section class="quick" id="install"><h2>Run locally</h2><pre><code>git clone https://github.com/Bloodstride-Labs/jsonstride.git

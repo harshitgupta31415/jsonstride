@@ -1,0 +1,24 @@
+.bs-replay{--accent:#ff625d;position:relative;isolation:isolate;display:block;background:radial-gradient(ellipse at 105% -15%,#76202988,transparent 55%),linear-gradient(145deg,#1e1014,#100d11 72%);color:#fff3ed;border:1px solid #643038;border-radius:18px;margin:34px 0;padding:clamp(18px,3vw,36px);font-variant-numeric:tabular-nums;scroll-margin-top:16px;overflow-wrap:anywhere}
+.bs-replay .bs-kicker{color:#ff9385;font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.bs-replay h3{font-family:inherit;font-weight:600;font-size:clamp(24px,3vw,38px);letter-spacing:-.045em;line-height:1.12;margin:12px 0}
+.bs-replay p{font:inherit;font-size:15px;line-height:1.55;color:#dfc7c5;margin:10px 0;max-width:74ch}
+.bs-replay .bs-ratio{display:block;color:var(--accent);font-size:clamp(38px,5vw,62px);font-weight:700;line-height:1;letter-spacing:-.055em;margin:24px 0 4px}
+.bs-replay .bs-rail{height:9px;border-radius:6px;background:#39292e;margin:8px 0 16px}
+.bs-replay .bs-rail i{display:block;height:100%;width:var(--share);border-radius:inherit;background:#a89094}
+.bs-replay .bs-rail.bs-new i{background:linear-gradient(90deg,#cc1622,#ff6657);box-shadow:0 0 12px #ff40354d}
+.bs-replay .bs-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:15px;line-height:1.4}
+.bs-replay .bs-row b{font:600 15px/1.4 ui-monospace,monospace;color:#fff5f0}
+.bs-replay .bs-bars{margin:25px 0 14px}
+.bs-replay .bs-meta{color:#c4adb1;font-size:13px}
+.bs-replay a{color:#ff9385;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.bs-replay a:hover,.bs-replay summary:hover{color:#fff}
+.bs-replay summary{display:list-item;cursor:pointer;color:#ff9385;font-size:15px;line-height:1.5;letter-spacing:normal;padding:14px 0}
+.bs-replay details{border-block:1px solid #51313a;margin:18px 0}
+.bs-replay .bs-round{display:grid;grid-template-columns:1fr repeat(3,minmax(0,1fr));gap:5px;font:13px/1.5 ui-monospace,monospace;margin:0 0 10px}
+.bs-replay .bs-round span:not(:first-child){text-align:right}
+.bs-replay .bs-round span:nth-child(2){color:#ff9589}
+.bs-replay summary:focus-visible,.bs-replay a:focus-visible{outline:2px solid #ff9785;outline-offset:3px}
+.bs-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:28px 0}
+.bs-board .bs-replay{margin:0;min-width:0;padding:clamp(16px,2.6vw,28px)}
+.bs-board .bs-replay h3{font-size:clamp(23px,2.3vw,31px)}
+@media(max-width:440px){.bs-replay .bs-round{font-size:11px;gap:3px}.bs-replay .bs-row,.bs-replay .bs-row b{font-size:13px}}
